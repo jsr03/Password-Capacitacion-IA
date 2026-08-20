@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Automatización con IA para todos – Password Consulting</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+  <style>
+    :root{--bg:#f7fbff;--panel:#ffffff;--cyan:#008d84;--gold:#b86d00;--blue:#2579c9;--purple:#7650bd;--coral:#cf4761;--text:#17324d;--muted:#526b82;--red:#bd314b;--green:#187a3a}
+    body,.reveal-viewport{background:radial-gradient(circle at 8% 8%,#dcefff 0,transparent 30%),radial-gradient(circle at 94% 92%,#eee5ff 0,transparent 28%),linear-gradient(135deg,#fbfdff,#f2f8ff)!important}
+    .reveal{font-family:"Segoe UI",Arial,sans-serif;color:var(--text);font-size:31px}
+    .reveal h1,.reveal h2,.reveal h3{text-transform:none;font-family:inherit;text-shadow:none}
+    .reveal h1{font-size:2.05em;line-height:1.08}.reveal h2{font-size:1.55em;color:var(--accent,var(--cyan));margin-bottom:.55em}
+    .reveal h3{font-size:1em;color:var(--accent,var(--cyan));margin:.2em 0}.reveal p,.reveal li{line-height:1.38;color:var(--text)}
+    .reveal .slides section{--accent:var(--cyan)}
+    .reveal .slides section:nth-child(4n+2){--accent:var(--purple)}
+    .reveal .slides section:nth-child(4n+3){--accent:var(--gold)}
+    .reveal .slides section:nth-child(4n+4){--accent:var(--coral)}
+    .reveal .slides section::after{content:"";position:absolute;right:-110px;top:-95px;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0,transparent 68%);opacity:.09;z-index:-1}
+    .reveal li{margin:.36em 0}.reveal strong{color:#102a43}.muted{color:var(--muted)!important}.gold{color:var(--gold)!important}.green{color:var(--green)!important}.red{color:var(--red)!important}
+    .panel{background:rgba(255,255,255,.96);border:2px solid color-mix(in srgb,var(--accent,var(--cyan)) 48%,#dce8f3);border-radius:24px;padding:30px;box-shadow:0 18px 50px rgba(48,90,126,.16)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cards.two{grid-template-columns:repeat(2,1fr)}
+    .card{background:linear-gradient(145deg,#fff,#f2f8ff);border:2px solid color-mix(in srgb,var(--accent,var(--cyan)) 40%,#dbe7f2);border-radius:18px;padding:21px;text-align:left;box-shadow:0 12px 30px rgba(52,92,127,.14);position:relative;overflow:hidden}
+    .card::after{content:"";position:absolute;width:92px;height:92px;border-radius:50%;right:-35px;bottom:-40px;background:var(--accent,var(--cyan));opacity:.09}
+    .card p{font-size:.74em;margin:.4em 0}.big{font-size:1.22em}.small{font-size:.72em!important}.center{text-align:center}.left{text-align:left}
+    .flow{display:flex;align-items:center;justify-content:center;gap:12px}.step{flex:1;background:#fff;border:2px solid color-mix(in srgb,var(--accent,var(--cyan)) 46%,#dbe7f2);border-radius:16px;padding:22px 8px;box-shadow:0 10px 24px rgba(52,92,127,.14)}.arrow{color:var(--accent,var(--cyan));font-size:1.45em}
+    .question{background:#eef7ff;border-left:6px solid var(--gold);border-radius:12px;padding:20px 25px;text-align:left}
+    .prompt{background:#102b46;border:2px solid #295e89;border-left:7px solid #4dd7c7;border-radius:13px;padding:22px 25px;text-align:left;font:0.68em/1.45 Consolas,"Courier New",monospace;color:#fff;box-shadow:0 12px 28px rgba(40,82,119,.18)}
+    .badge{display:inline-block;background:#e6f8f5;border:2px solid #79cfc4;border-radius:25px;padding:7px 15px;margin:4px;font-size:.65em;color:#174e4a}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:25px;align-items:center;text-align:left}
+    .hero-art{width:100%;max-height:345px;object-fit:contain;filter:drop-shadow(0 20px 24px rgba(48,90,126,.18))}
+    .flow-reference{width:100%;height:365px;object-fit:contain;border-radius:22px;box-shadow:0 16px 36px rgba(48,90,126,.16);border:2px solid #d9e9f7;background:#fff}
+    .icon-orb{display:grid;place-items:center;width:58px;height:58px;border-radius:17px;background:color-mix(in srgb,var(--accent,var(--cyan)) 13%,white);border:1px solid color-mix(in srgb,var(--accent,var(--cyan)) 55%,#dbe7f2);font-size:1.45em;margin-bottom:10px}
+    .mini-ribbon{display:inline-block;background:var(--accent,var(--cyan));color:#fff;font-weight:800;font-size:.55em;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border-radius:20px;margin-bottom:10px}
+    .number{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--cyan);color:#032016;font-weight:800}
+    .logo{position:fixed;left:24px;bottom:17px;width:150px;z-index:20;filter:invert(1);opacity:.72}.label{position:fixed;right:24px;top:17px;color:#526b82;font-size:13px;letter-spacing:2px;z-index:20}
+    .reveal .progress,.reveal .controls{color:var(--cyan)}
+  </style>
+</head>
+<body>
+  <div class="label">SESIÓN 6 · 21 AGO 2026</div>
+  <img class="logo" src="https://password.co/wp-content/uploads/2026/03/Logos-PW-blanco-300x119-1.png" alt="Password Consulting">
+  <div class="reveal"><div class="slides">
+
+    <section>
+      <div class="panel hero-grid">
+        <div>
+          <p class="gold">Capacitación interna · 60 minutos</p>
+          <h1>Automatización con IA<br><span style="color:var(--cyan)">para todos</span></h1>
+          <p class="muted">Cómo convertir una tarea repetitiva en una ayuda práctica y controlada</p>
+          <span class="badge">Sin saber programar</span><span class="badge">Caso práctico</span><span class="badge">Revisión humana</span>
+        </div>
+        <img class="hero-art" src="assets/sesion6/equipo_ia.png" alt="Equipo aprendiendo a crear una automatización con IA y Python">
+      </div>
+      <aside class="notes">2 min. La meta no es aprender Python: es aprender a describir, probar y supervisar una automatización sencilla.</aside>
+    </section>
+
+    <section>
+      <h2>Puede usar el modelo autorizado que tenga</h2>
+      <div class="cards two">
+        <div class="card"><div class="icon-orb">✦</div><h3>ChatGPT / Codex</h3><p>Para código complejo: GPT-5.6 Sol. Para equilibrio: GPT-5.6 Terra.</p></div>
+        <div class="card"><div class="icon-orb">◆</div><h3>Gemini</h3><p>Seleccione el modelo de razonamiento o programación habilitado en Workspace.</p></div>
+        <div class="card"><div class="icon-orb">◈</div><h3>Claude</h3><p>Use la opción Sonnet u Opus disponible, o Claude Code si está autorizado.</p></div>
+        <div class="card"><div class="icon-orb">⌘</div><h3>GitHub Copilot</h3><p>Útil si ya trabaja en VS Code y puede elegir un modelo orientado a código.</p></div>
+      </div>
+      <aside class="notes">7 min. Los nombres y la disponibilidad cambian. Importan más los requisitos, pruebas y herramienta autorizada que la marca.</aside>
+    </section>
+
+    <section>
+      <h2>¿Qué necesita cada participante?</h2>
+      <div class="cards two">
+        <div class="card"><div class="icon-orb">💻</div><h3>Equipo</h3><p>Windows 10/11 y permiso para ejecutar herramientas aprobadas.</p></div>
+        <div class="card"><div class="icon-orb">🐍</div><h3>Python</h3><p>Versión 3.10 o superior. El instalador lo comprueba.</p></div>
+        <div class="card"><div class="icon-orb">🤖</div><h3>Modelo</h3><p>Cuenta corporativa autorizada. Solo prompts y datos ficticios.</p></div>
+        <div class="card"><div class="icon-orb">🔐</div><h3>Carpeta local</h3><p>Fuera de Drive, OneDrive y Git. Sin base de datos.</p></div>
+      </div>
+      <p class="gold">Doble clic en Instalar y luego en Ejecutar.</p>
+      <aside class="notes">12 min. El laboratorio usa JSON local para el mapeo. No necesita servidor, API ni base de datos.</aside>
+    </section>
+
+    <section>
+      <h2>Prompt 1 · definir antes de programar</h2>
+      <span class="mini-ribbon">Conversar</span>
+      <div class="prompt">Quiero crear un tokenizador local en Python.<br><br>Antes de escribir código, pregúntame:<br>• qué archivo usaré;<br>• qué datos debo proteger;<br>• cuáles deben poder restaurarse;<br>• qué resultado necesito.</div>
+      <p class="gold">No incluya información real en el prompt: use ejemplos ficticios.</p>
+      <aside class="notes">25 min. Enseñar que la primera respuesta útil del modelo deben ser preguntas, no código.</aside>
+    </section>
+
+    <section>
+      <h2>Prompt 2 · construir con controles</h2>
+      <span class="mini-ribbon">Construir</span>
+      <div class="prompt">Crea el script usando solo datos ficticios.<br><br>Debe funcionar localmente, mostrar candidatos, permitir agregar valores, pedir confirmación, crear tokens únicos y nunca sobrescribir el original ni conectarse a Internet.</div>
+      <p class="muted small">Pida una explicación sencilla de cada parte y cómo ejecutarlo.</p>
+      <aside class="notes">31 min. El prompt completo está en la guía. La herramienta puede variar; los controles no.</aside>
+    </section>
+
+    <section>
+      <h2>Prompt 3 · regreso y pruebas</h2>
+      <span class="mini-ribbon">Validar</span>
+      <div class="prompt">Crea un segundo script que restaure localmente los tokens.<br><br>Debe aceptar solo tokens conocidos, detenerse ante tokens alterados, conservar el mapeo separado y generar pruebas con casos correctos, faltantes y desconocidos.</div>
+      <p class="gold">El modelo propone el código. Nosotros lo ejecutamos primero con datos ficticios.</p>
+      <aside class="notes">37 min. Pedir también instrucciones para validar que el original permanece intacto.</aside>
+    </section>
+
+    <section>
+      <h2>El usuario define qué proteger</h2>
+      <div class="flow">
+        <div class="step"><strong>Detectar</strong><br><span class="small">Correos, teléfonos, documentos</span></div><div class="arrow">→</div>
+        <div class="step"><strong>Agregar</strong><br><span class="small">Empresa, producto, serial, proyecto</span></div><div class="arrow">→</div>
+        <div class="step"><strong>Confirmar</strong><br><span class="small">El usuario aprueba la lista</span></div><div class="arrow">→</div>
+        <div class="step"><strong>Revisar</strong><br><span class="small">Vista previa antes de compartir</span></div>
+      </div>
+      <div class="question small" style="margin-top:24px"><strong>Regla:</strong> el script propone; la persona conoce el contexto y decide qué debe protegerse.</div>
+      <aside class="notes">42 min. Mostrar que los patrones detectan formatos, pero no saben si un proyecto o producto es confidencial.</aside>
+    </section>
+
+    <section>
+      <h2>Demostración · usar tokens únicos</h2>
+      <img class="flow-reference" src="assets/sesion6/flujo_tokenizacion.png" alt="Flujo visual de documento local, tokenización, modelo en nube y restauración local">
+      <p class="muted small">Documento local → copia tokenizada → modelo autorizado → restauración local. El mapeo nunca se envía a la nube.</p>
+      <aside class="notes">40 min. Ejecutar la tokenización. El modelo debe conservar los tokens exactamente.</aside>
+    </section>
+
+    <section>
+      <h2>¿Cómo sabemos cuál dato restaurar?</h2>
+      <div class="cards two">
+        <div class="card"><h3 class="green">Texto enviado</h3><p>[PERSONA_001]</p><p>[CORREO_001]</p><p>[TELEFONO_001]</p></div>
+        <div class="card"><h3 class="gold">Mapeo solo local</h3><p>[PERSONA_001] → Ana Pérez</p><p>[CORREO_001] → ana.perez@ejemplo.com</p><p>[TELEFONO_001] → 300 123 4567</p></div>
+      </div>
+      <p class="gold">Esto es seudonimización reversible, no anonimización definitiva.</p>
+      <aside class="notes">45 min. Cada token es único. El mapeo debe protegerse como información sensible.</aside>
+    </section>
+
+    <section>
+      <h2>El regreso también ocurre localmente</h2>
+      <div class="panel left">
+        <p><strong>1.</strong> El modelo devuelve texto con los mismos tokens.</p>
+        <p><strong>2.</strong> El script rechaza tokens desconocidos.</p>
+        <p><strong>3.</strong> Restaura solo coincidencias exactas del mapeo local.</p>
+      </div>
+      <div class="question small" style="margin-top:22px">Si el modelo cambia o elimina un token, no se adivina: el proceso se detiene y una persona revisa.</div>
+      <aside class="notes">52 min. Ejecutar el segundo script sobre una respuesta ficticia. Nunca restaurar por posición ni semejanza.</aside>
+    </section>
+
+    <section>
+      <h2>Tres preguntas antes de usar el resultado</h2>
+      <div class="cards">
+        <div class="card"><span class="number">1</span><h3>¿Funcionó?</h3><p>Comparo con un caso conocido.</p></div>
+        <div class="card"><span class="number">2</span><h3>¿Es seguro?</h3><p>Reviso datos, archivos y acciones.</p></div>
+        <div class="card"><span class="number">3</span><h3>¿Puedo explicarlo?</h3><p>Entiendo entrada, cambio y salida.</p></div>
+      </div>
+      <aside class="notes">56 min. Estas preguntas sirven para cualquier automatización, no solo para Python.</aside>
+    </section>
+
+    <section>
+      <div class="panel center">
+        <h2>La idea para llevar</h2>
+        <p class="big"><strong>No necesitamos empezar programando.</strong></p>
+        <p class="big" style="color:var(--cyan)">Empezamos describiendo bien una tarea pequeña.</p>
+        <p class="muted">Tarea clara → ayuda de IA → prueba → revisión humana</p>
+      </div>
+      <aside class="notes">60 min. Cerrar pidiendo a cada persona una tarea candidata. Recogerlas para priorizar próximos ejercicios.</aside>
+    </section>
+
+  </div></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+  <script>Reveal.initialize({hash:true,slideNumber:'c/t',controls:true,progress:true,transition:'slide',width:1280,height:720,margin:.065});</script>
+</body>
+</html>
